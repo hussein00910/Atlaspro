@@ -16,8 +16,6 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
-
       # Gradle 8.9 هو الحد الأدنى المطلوب لإضافة أندرويد 8.7.x
       - uses: gradle/actions/setup-gradle@v4
         with:
