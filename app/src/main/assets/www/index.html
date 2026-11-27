@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Atlas Live</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- الشريط العلوي -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <span class="brand-name">ATLAS LIVE</span>
+    </div>
+    <div id="status" class="status">—</div>
+  </header>
+
+  <!-- شريط الطبقات السفلي -->
+  <nav id="layerbar">
+    <button class="layer-btn" data-layer="ships">
+      <span class="ic">🚢</span><span class="lbl">سفن</span><span class="cnt" id="cnt-ships">0</span>
+    </button>
+    <button class="layer-btn" data-layer="quakes">
+      <span class="ic">〜</span><span class="lbl">زلازل</span><span class="cnt" id="cnt-quakes">0</span>
+    </button>
+    <button class="layer-btn soon" data-layer="flights" disabled>
+      <span class="ic">✈</span><span class="lbl">طيران</span><span class="cnt">قريباً</span>
+    </button>
+    <button class="layer-btn soon" data-layer="fires" disabled>
+      <span class="ic">🔥</span><span class="lbl">حرائق</span><span class="cnt">قريباً</span>
+    </button>
+    <button class="layer-btn soon" data-layer="weather" disabled>
+      <span class="ic">☁</span><span class="lbl">طقس</span><span class="cnt">قريباً</span>
+    </button>
+    <button class="layer-btn soon" data-layer="radio" disabled>
+      <span class="ic">📻</span><span class="lbl">راديو</span><span class="cnt">قريباً</span>
+    </button>
+  </nav>
+
+  <!-- نافذة إدخال مفتاح AISStream -->
+  <div id="keymodal" class="modal hidden">
+    <div class="modal-card">
+      <h2>مفتاح AISStream</h2>
+      <p>لعرض السفن المباشرة، الصق مفتاح AISStream المجاني. يُحفظ على جهازك فقط ولا يُرسل لأي جهة أخرى.</p>
+      <input id="keyinput" type="text" inputmode="text" autocomplete="off"
+             placeholder="الصق المفتاح هنا" dir="ltr" />
+      <div class="modal-actions">
+        <button id="keycancel" class="btn ghost">إلغاء</button>
+        <button id="keysave" class="btn primary">حفظ وتشغيل</button>
+      </div>
+      <a class="modal-link" href="https://aisstream.io" target="_blank" rel="noopener">
+        احصل على مفتاح مجاني من aisstream.io
+      </a>
+    </div>
+  </div>
+
+  <!-- بطاقة التفاصيل -->
+  <div id="sheet" class="sheet hidden">
+    <button id="sheetclose" class="sheet-close">✕</button>
+    <div id="sheetbody"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/layers/ais.js"></script>
+  <script src="js/layers/quakes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

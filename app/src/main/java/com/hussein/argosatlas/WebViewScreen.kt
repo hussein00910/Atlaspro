@@ -15,7 +15,9 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.WebResourceResponse
 import android.widget.FrameLayout
+import androidx.webkit.WebViewAssetLoader
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -136,6 +138,11 @@ private fun createWebView(
         ViewGroup.LayoutParams.MATCH_PARENT,
     )
 
+    // يقدّم ملفات assets/www عبر https://appassets.androidplatform.net/assets/...
+    val assetLoader = WebViewAssetLoader.Builder()
+        .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context))
+        .build()
+
     webView.settings.apply {
         javaScriptEnabled = true
         domStorageEnabled = true
@@ -154,6 +161,14 @@ private fun createWebView(
     cookies.setAcceptThirdPartyCookies(webView, true)
 
     webView.webViewClient = object : WebViewClient() {
+        override fun shouldInterceptRequest(
+            view: WebView?,
+            request: WebResourceRequest?,
+        ): WebResourceResponse? {
+            val url = request?.url ?: return null
+            return assetLoader.shouldInterceptRequest(url)
+        }
+
         override fun shouldOverrideUrlLoading(
             view: WebView?,
             request: WebResourceRequest?,

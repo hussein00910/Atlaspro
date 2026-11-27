@@ -1,21 +1,43 @@
-# Argos Atlas — تطبيق أندرويد (WebView)
+# Atlas Live — خريطة أحداث مباشرة (أندرويد)
 
-تطبيق Kotlin + Jetpack Compose يفتح https://argosatlas.com/map/ داخل WebView.
+تطبيق أندرويد (Kotlin + Jetpack Compose) يعرض خريطة داكنة تفاعلية مع طبقات بيانات
+مباشرة من **مصادر مفتوحة ومجانية**. الواجهة مُجمّعة داخل التطبيق (`app/src/main/assets/www`)
+ولا تعتمد على أي موقع خارجي.
 
-## الحصول على ملف APK (بدون Android Studio)
-1. أنشئ مستودعاً جديداً على GitHub وارفع محتويات هذا المجلد إليه (بما فيه مجلد `.github`).
-2. افتح تبويب **Actions** ← **Build APK** ← **Run workflow**.
-3. بعد انتهاء البناء نزّل `argos-atlas-debug-apk` من قسم **Artifacts**، وفكّ الضغط، وثبّت `app-debug.apk` على هاتفك
+## الطبقات
+| الطبقة | المصدر | مفتاح؟ | الحالة |
+|---|---|---|---|
+| 🚢 السفن | AISStream (WebSocket) | مطلوب (مجاني) | يعمل |
+| 〜 الزلازل | USGS GeoJSON | لا | يعمل |
+| ✈ الطيران | OpenSky Network | لاحقاً | قريباً |
+| 🔥 الحرائق | NASA FIRMS | لاحقاً | قريباً |
+| ☁ الطقس | Open-Meteo | لا | قريباً |
+| 📻 الراديو | Radio Browser | لا | قريباً |
+
+خلفية الخريطة: Carto dark-matter (مجانية بلا مفتاح). محرّك الخريطة: MapLibre GL JS.
+
+## مفتاح السفن (AISStream)
+لا يُكتب المفتاح في الكود. عند تفعيل طبقة **السفن** لأول مرة يطلب التطبيق المفتاح،
+ويُحفَظ على جهازك فقط (`localStorage`) ولا يُرفع إلى GitHub.
+احصل على مفتاح مجاني من <https://aisstream.io>.
+
+## الحصول على APK (بدون Android Studio)
+1. ادفع التغييرات إلى الفرع `main`.
+2. من تبويب **Actions** → **Build APK** يبدأ البناء تلقائياً (أو شغّله يدوياً).
+3. نزّل `argos-atlas-debug-apk` من قسم **Artifacts**، فكّ الضغط، وثبّت `app-debug.apk`
    (يلزم السماح بالتثبيت من مصدر غير معروف).
 
-## البناء من Android Studio
-افتح المجلد في Android Studio واتركه يزامن Gradle. المشروع لا يحتوي Gradle Wrapper؛ إن اشتكى Studio من ذلك،
-شغّل `gradle wrapper --gradle-version 8.9` داخل المجلد (يتطلب تثبيت Gradle على جهازك).
-
 ## التخصيص
-- رابط البداية والنطاقات المسموحة: `app/src/main/java/com/hussein/argosatlas/AppConfig.kt`
+- المصادر والإعدادات: `app/src/main/assets/www/js/config.js`
+- كل طبقة ملف مستقل في `app/src/main/assets/www/js/layers/`
 - اسم التطبيق: `app/src/main/res/values/strings.xml`
 
+## إضافة طبقة جديدة
+1. أنشئ `js/layers/<name>.js` يصدّر كائناً فيه `enable()` و`disable()` و`getFeatureDetail(feature)`.
+2. أضِف وسمه إلى `index.html` (زر في شريط الطبقات) و`app.js` (تسجيله في `map.on("load")`).
+
 ## ملاحظات
-- هذا غلاف لموقع طرف ثالث، ولم يُختبر على جهاز أو محاكي بعد.
+- بنية مفتوحة قابلة للتوسّع؛ لا تنسخ أي علامة تجارية لطرف آخر.
+- AISStream وOpenSky وOpen-Meteo مجانية **للاستخدام غير التجاري**؛ راجع شروط كل مصدر قبل أي استخدام تجاري.
+- النسخة الحالية تجريبية (debug)؛ النشر على المتاجر يحتاج نسخة release موقّعة بمفتاحك.
 - الحد الأدنى لأندرويد: 8.0 (API 26).

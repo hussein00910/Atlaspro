@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Argos Atlas</string>
+    <string name="app_name">Atlas Live</string>
     <string name="error_title">تعذّر تحميل الخريطة. تحقّق من اتصالك بالإنترنت.</string>
     <string name="error_retry">إعادة المحاولة</string>
 </resources>
