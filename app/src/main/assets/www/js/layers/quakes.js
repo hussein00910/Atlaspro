@@ -39,9 +39,11 @@ window.QuakesLayer = function (map, helpers) {
   return {
     id: "quakes",
     enable() {
-      ensureLayer();
-      map.setLayoutProperty(LYR, "visibility", "visible");
-      fetchData();
+      helpers.whenReady(function () {
+        ensureLayer();
+        map.setLayoutProperty(LYR, "visibility", "visible");
+        fetchData();
+      });
       timer = setInterval(fetchData, cfg.usgsRefreshMs);
     },
     disable() {

@@ -104,8 +104,10 @@ window.AISLayer = function (map, helpers) {
     id: "ships",
     enable() {
       enabled = true;
-      ensureLayer();
-      map.setLayoutProperty(LYR, "visibility", "visible");
+      helpers.whenReady(function () {
+        ensureLayer();
+        map.setLayoutProperty(LYR, "visibility", "visible");
+      });
       connect();
       renderTimer = setInterval(render, cfg.aisRenderMs);
       let t = null;
