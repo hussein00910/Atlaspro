@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Argos Atlas</string>
+    <string name="error_title">Couldn\'t load the map. Check your connection.</string>
+    <string name="error_retry">Retry</string>
+</resources>
